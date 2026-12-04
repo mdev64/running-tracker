@@ -16,25 +16,39 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
+/* Lock the page to the viewport: no page scroll / rubber-band bounce */
+html, body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .screen {
   display: none;
   flex-direction: column;
-  min-height: 100dvh;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
   max-width: 520px;
   margin: 0 auto;
 }
 .screen.active { display: flex; }
+#screen-run, #screen-done { overflow: hidden; touch-action: none; }
+#screen-run .btn, #screen-run .round, #screen-done .round { touch-action: manipulation; }
 
 .top { padding: 8px 4px 20px; }
 .top.row { display: flex; align-items: center; gap: 12px; }
@@ -161,6 +175,7 @@ h1 { font-size: 1.6rem; font-weight: 700; }
 .run-card {
   margin-top: 18px;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -182,7 +197,7 @@ h1 { font-size: 1.6rem; font-weight: 700; }
 }
 .phase-detail { color: var(--muted); min-height: 1.2em; }
 .timer {
-  font-size: clamp(4.5rem, 26vw, 7.5rem);
+  font-size: clamp(3.5rem, min(26vw, 14dvh), 7.5rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1;

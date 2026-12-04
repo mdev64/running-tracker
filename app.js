@@ -55,7 +55,7 @@ const speakSpeed = (s) => s.replace("–", " to ") + " kilometers per hour";
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("active", el.id === id));
-  window.scrollTo(0, 0);
+  $(id).scrollTop = 0;
 }
 
 // ---------- Audio / voice / vibration ----------
