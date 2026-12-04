@@ -36,8 +36,14 @@
   <!-- Screen 3: live workout -->
   <section id="screen-run" class="screen">
     <header class="top row run-top">
-      <span class="muted" id="run-day"></span>
-      <span class="muted" id="run-total"></span>
+      <div class="run-meta">
+        <span class="muted" id="run-day"></span>
+        <span class="muted" id="run-total"></span>
+      </div>
+      <button class="round neutral mute-btn" id="btn-mute" aria-label="Mute sound" aria-pressed="false">
+        <svg class="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.4 3.7a1 1 0 0 0 1.6-.8V5.6a1 1 0 0 0-1.6-.8L8 8.5H5a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="i-muted" viewBox="0 0 24 24"><path d="M4 9.5v5a1 1 0 0 0 1 1h3l4.4 3.7a1 1 0 0 0 1.6-.8V5.6a1 1 0 0 0-1.6-.8L8 8.5H5a1 1 0 0 0-1 1z"/><path d="m17 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </header>
 
     <div class="progress"><div id="run-progress"></div></div>

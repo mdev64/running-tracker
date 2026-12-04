@@ -60,12 +60,22 @@ function show(id) {
 
 // ---------- Audio / voice / vibration ----------
 let audioCtx;
+let muted = false;
+
+function toggleMute() {
+  muted = !muted;
+  if (muted) window.speechSynthesis?.cancel();
+  const btn = $("btn-mute");
+  btn.classList.toggle("is-muted", muted);
+  btn.setAttribute("aria-pressed", String(muted));
+  btn.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
+}
 function initAudio() {
   audioCtx ??= new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === "suspended") audioCtx.resume();
 }
 function beep(freq = 880, dur = 0.15, delay = 0) {
-  if (!audioCtx) return;
+  if (!audioCtx || muted) return;
   const t = audioCtx.currentTime + delay;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
@@ -78,7 +88,7 @@ function beep(freq = 880, dur = 0.15, delay = 0) {
   osc.stop(t + dur + 0.02);
 }
 function speak(text) {
-  if (!("speechSynthesis" in window)) return;
+  if (muted || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.rate = 1;
@@ -292,6 +302,7 @@ $("btn-back").addEventListener("click", () => show("screen-days"));
 $("btn-start").addEventListener("click", startWorkout);
 $("btn-pause").addEventListener("click", togglePause);
 $("btn-skip").addEventListener("click", skipStep);
+$("btn-mute").addEventListener("click", toggleMute);
 $("btn-stop").addEventListener("click", stopWorkout);
 $("btn-home").addEventListener("click", () => show("screen-days"));
 

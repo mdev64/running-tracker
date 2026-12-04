@@ -138,7 +138,13 @@ h1 { font-size: 1.6rem; font-weight: 700; }
 .btn.big { font-size: 1.2rem; padding: 18px; }
 
 /* Run screen */
-.run-top { justify-content: space-between; padding-bottom: 10px; }
+.run-top { justify-content: space-between; padding-bottom: 14px; }
+.run-meta { display: flex; flex-direction: column; gap: 2px; font-size: .9rem; }
+.round.mute-btn { width: 50px; border-width: 3px; flex: none; }
+.mute-btn .i-muted { display: none; }
+.mute-btn.is-muted { --btn: #4b5160; --btn-dark: #23262e; }
+.mute-btn.is-muted .i-muted { display: block; }
+.mute-btn.is-muted .i-sound { display: none; }
 .progress, .phase-bar {
   height: 6px;
   border-radius: 99px;
